@@ -28,6 +28,7 @@ jobs:
       - run: node --check app.js
       - run: node --check v11/app.js
       - run: node --check v12/app.js
+      - run: node --check final/app.js
       - name: Commit verified snapshot
         run: |
           git config user.name 'github-actions[bot]'
