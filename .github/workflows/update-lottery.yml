@@ -26,6 +26,8 @@ jobs:
       - run: python update_history.py
       - run: python -m unittest discover -s tests
       - run: node --check app.js
+      - run: node --check v11/app.js
+      - run: node --check v12/app.js
       - name: Commit verified snapshot
         run: |
           git config user.name 'github-actions[bot]'
