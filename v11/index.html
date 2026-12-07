@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172235"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="7位预测V11">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=11">
+<title>江苏7位数预测器 V11</title>
+</head>
+<body>
+<main class="shell">
+<header class="hero"><div><div class="eyebrow">JIANGSU 7-DIGIT · V11</div><h1>7位数策略实验室</h1><p id="dataInfo">正在读取历史开奖数据…</p></div><span id="status" class="pill">加载中</span></header>
+<nav class="tabs"><a href="#predict">智能选号</a><a href="#backtest">滚动回测</a><a href="#history">历史数据</a></nav>
+<section class="card" id="predict"><div class="section-title">下一期候选组合</div><p class="muted">综合模型只提供统计排序，不代表真实中奖概率。</p><div class="controls"><label>生成注数<select id="ticketCount"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label><label>分析窗口<select id="window"><option value="30">近30期</option><option value="60" selected>近60期</option><option value="120">近120期</option><option value="300">近300期</option></select></label><button id="generate">生成候选</button></div><div id="candidates" class="candidates"><p class="muted">数据加载后生成候选。</p></div><div class="actions"><button class="secondary" id="seal">封存本期预测</button><button class="secondary" id="exportPred">导出封存记录</button></div><p id="sealMsg" class="muted"></p></section>
+<section class="card"><div class="section-title">模型说明与位置统计</div><div id="modelSummary" class="muted">等待数据…</div><div id="positionStats" class="position-grid"></div></section>
+<section class="card" id="backtest"><div class="section-title">严格逐期滚动回测</div><p class="muted">每一期预测仅使用该期之前的历史数据；不使用未来数据。默认测试最近1000期。</p><div class="controls"><label>测试期数<select id="testN"><option>300</option><option selected>1000</option><option>2000</option></select></label><button id="runBacktest">运行回测</button></div><div id="backtestSummary" class="muted">尚未运行。</div><div class="table-wrap"><table><thead><tr><th>策略</th><th>平均命中位数</th><th>命中≥3位</th><th>命中≥4位</th></tr></thead><tbody id="backtestRows"></tbody></table></div><p class="muted small">随机选号理论平均命中位数为0.7。历史回测结果可能受样本波动影响，不能据此推断未来收益。</p></section>
+<section class="card" id="history"><div class="section-title">历史开奖记录</div><input id="search" type="search" placeholder="搜索期号、日期或号码"><p id="historyCount" class="muted"></p><div class="table-wrap history-wrap"><table><thead><tr><th>期号</th><th>日期</th><th>号码</th><th>来源</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="actions"><button class="secondary" id="exportHistory">导出完整历史CSV</button></div></section>
+<footer>V11 · Windows / iPhone 通用 · 仅供统计实验，请理性购彩。</footer>
+</main><script src="app.js?v=11"></script></body></html>
