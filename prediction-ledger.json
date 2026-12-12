@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-12T06:46:03.193535+00:00",
+  "records": [
+    {
+      "issue": "26191",
+      "sealed_at": "2026-12-12T06:46:00.622419+00:00",
+      "based_on_issue": "26190",
+      "based_on_date": "2026-12-11",
+      "model": "final-blended-frequency-v1",
+      "window": 60,
+      "status": "sealed",
+      "tickets": [
+        {
+          "number": "8312456",
+          "ranking_score": -13.19659805
+        },
+        {
+          "number": "3212934",
+          "ranking_score": -13.44604614
+        },
+        {
+          "number": "0212454",
+          "ranking_score": -13.30763983
+        },
+        {
+          "number": "3212456",
+          "ranking_score": -13.22075691
+        },
+        {
+          "number": "0312936",
+          "ranking_score": -13.43473862
+        }
+      ],
+      "actual_digits": null,
+      "checked_at": null
+    }
+  ]
+}\n
