@@ -67,7 +67,7 @@ def read_ledger():
 def write_ledger(obj):
     obj['updated_at']=datetime.now(timezone.utc).isoformat()
     tmp=LEDGER.with_suffix('.tmp')
-    tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+    tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     tmp.replace(LEDGER)
 
 def seal():
