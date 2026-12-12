@@ -40,6 +40,8 @@ jobs:
           git add history.csv data-status.json prediction-ledger.json
           if ! git diff --cached --quiet; then
             git commit -m "Sync official Jiangsu seven-digit history"
+            # Rebase on any UI/code commits that landed while this scheduled job was running.
+            git pull --rebase origin main
             git push
           fi
       - run: python build.py
