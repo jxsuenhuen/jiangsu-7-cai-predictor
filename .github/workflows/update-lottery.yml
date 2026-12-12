@@ -25,7 +25,8 @@ jobs:
           python-version: '3.12'
       - run: python update_history.py
       - run: python auto_prediction.py reconcile
-      # Seal once per next issue after reconciling any newly published draw.\n      - run: python auto_prediction.py seal
+      # Seal once per next issue after reconciling any newly published draw.
+      - run: python auto_prediction.py seal
       - run: python -m unittest discover -s tests
       - run: node --check app.js
       - run: node --check v11/app.js
