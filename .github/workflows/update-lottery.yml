@@ -23,17 +23,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python update_history.py
+      - run: python auto_prediction.py seal\n      - run: python update_history.py\n      - run: python auto_prediction.py reconcile
       - run: python -m unittest discover -s tests
       - run: node --check app.js
       - run: node --check v11/app.js
       - run: node --check v12/app.js
-      - run: node --check final/app.js
+      - run: node --check final/app.js\n      - run: python -m py_compile auto_prediction.py
       - name: Commit verified snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add history.csv data-status.json
+          git add history.csv data-status.json prediction-ledger.json
           if ! git diff --cached --quiet; then
             git commit -m "Sync official Jiangsu seven-digit history"
             git push
