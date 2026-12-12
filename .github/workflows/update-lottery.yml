@@ -23,12 +23,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python auto_prediction.py seal\n      - run: python update_history.py\n      - run: python auto_prediction.py reconcile
+      - run: python auto_prediction.py seal
+      - run: python update_history.py
+      - run: python auto_prediction.py reconcile
       - run: python -m unittest discover -s tests
       - run: node --check app.js
       - run: node --check v11/app.js
       - run: node --check v12/app.js
-      - run: node --check final/app.js\n      - run: python -m py_compile auto_prediction.py
+      - run: node --check final/app.js
+      - run: python -m py_compile auto_prediction.py
       - name: Commit verified snapshot
         run: |
           git config user.name 'github-actions[bot]'
