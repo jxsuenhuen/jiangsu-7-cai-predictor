@@ -39,13 +39,13 @@ def make_tickets(hist,count=5,window=60):
     top=[]
     for p in range(7):
         scores=position_scores(hist,p,window)
-        top.append(sorted(range(10),key=lambda d:(-scores[d],d))[:6])
+        top.append([(d,scores[d]) for d in sorted(range(10),key=lambda d:(-scores[d],d))[:6]])
     pool=[]
     def visit(p,number,logscore):
         if p==7:
             pool.append((number,logscore)); return
-        for d in top[p]:
-            visit(p+1,number+str(d),logscore+math.log(max(position_scores(hist,p,window)[d],1e-15)))
+        for d,prob in top[p]:
+            visit(p+1,number+str(d),logscore+math.log(max(prob,1e-15)))
     visit(0,'',0.0)
     pool.sort(key=lambda x:(-x[1],x[0]))
     selected=[]
