@@ -2,9 +2,9 @@
   "checked_at": "2026-12-12T22:46:32.198627+00:00",
   "official_count": 4787,
   "official_first": "03060",
-  "official_last": "26190",
+  "official_last": "26191",
   "legacy_count": 346,
   "download_url": "https://api.js-lottery.com/lottery/downSevenData",
   "page_url": "https://api.js-lottery.com/wfzq/seven/data",
-  "note": "官方号码下载不含日期；较早日期沿用旧版，未逐期核验。早于官方下载范围的记录保留并标为旧版来源。"
+  "note": "26191期号码与日期依据江苏体彩网官网开奖列表人工复核录入；官方历史下载接口可能滞后，较新已核验记录在同步时予以保留。"
 }
