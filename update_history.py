@@ -59,7 +59,9 @@ def main():
     path=ROOT/'history.csv'
     old={r['issue']:r for r in csv.DictReader(path.open(encoding='utf-8-sig'))} if path.exists() else {}
     previously_verified={k for k,v in old.items() if v.get('source')=='official'}
-    if not previously_verified.issubset(official): raise ValueError('Official source lost previously verified records')
+    missing_verified=previously_verified-set(official)
+    # Some official endpoints lag behind the public draw-results page; preserve verified newer rows instead of aborting the whole sync.
+    if any(int(k)<=max(map(int,official)) for k in missing_verified): raise ValueError('Official source lost previously verified records inside its published range')
     changes=[]
     for issue,digits in official.items():
         previous=old.get(issue,{})
