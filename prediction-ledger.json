@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T22:46:32.352077+00:00",
+  "updated_at": "2026-12-13T06:31:39.079Z",
   "records": [
     {
       "issue": "26191",
@@ -9,31 +9,39 @@
       "based_on_date": "2026-12-11",
       "model": "final-blended-frequency-v1",
       "window": 60,
-      "status": "sealed",
+      "status": "registered",
       "tickets": [
         {
           "number": "8312456",
-          "ranking_score": -13.19659805
+          "ranking_score": -13.19659805,
+          "hits": 0
         },
         {
           "number": "3212934",
-          "ranking_score": -13.44604614
+          "ranking_score": -13.44604614,
+          "hits": 1
         },
         {
           "number": "0212454",
-          "ranking_score": -13.30763983
+          "ranking_score": -13.30763983,
+          "hits": 1
         },
         {
           "number": "3212456",
-          "ranking_score": -13.22075691
+          "ranking_score": -13.22075691,
+          "hits": 1
         },
         {
           "number": "0312936",
-          "ranking_score": -13.43473862
+          "ranking_score": -13.43473862,
+          "hits": 0
         }
       ],
-      "actual_digits": null,
-      "checked_at": null
+      "actual_digits": "9223078",
+      "checked_at": "2026-12-13T06:31:39.079Z",
+      "actual_date": "2026-12-13",
+      "source": "official",
+      "best_hits": 1
     }
   ]
 }
