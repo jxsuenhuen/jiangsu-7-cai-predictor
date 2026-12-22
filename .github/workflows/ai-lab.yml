@@ -1,0 +1,59 @@
+name: Evaluate AI lab
+on:
+  workflow_run:
+    workflows: ["Sync official history and deploy"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab_tools/**'
+      - '.github/workflows/ai-lab.yml'
+permissions:
+  contents: write
+concurrency:
+  group: js7-independent-lab
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check for a new verified result
+        id: check
+        run: |
+          set -e
+          needed=$(python3 -m lab_tools.state needs-update)
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.needed == 'yes' || github.event_name != 'workflow_run'
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: lab_tools/requirements.txt
+      - name: Evaluate and validate independently
+        if: steps.check.outputs.needed == 'yes' || github.event_name != 'workflow_run'
+        run: |
+          python -m pip install --only-binary=:all: -r lab_tools/requirements.txt
+          python -m lab_tools.run
+          python -m unittest lab_tools.test_lab -v
+          node --check ai-lab/app.js
+      - name: Commit only the research ledger
+        if: steps.check.outputs.needed == 'yes'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ai-lab/ledger.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record independent JS7 trial'
+            git push origin HEAD:main
+          fi

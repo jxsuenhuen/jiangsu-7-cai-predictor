@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "江苏七位数 AI 实验室",
+  "short_name": "七位实验室",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "zh-CN",
+  "theme_color": "#f5f7fb",
+  "background_color": "#f5f7fb",
+  "display": "standalone",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

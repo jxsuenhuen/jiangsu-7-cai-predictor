@@ -12,3 +12,9 @@ for version in ['v11','v12','final']:
     target.mkdir()
     for name in ['index.html','app.js','styles.css','sw.js','manifest.webmanifest']:
         shutil.copy2(root/version/name,target/name)
+
+# The experiment is a static, independently scoped PWA. It never trains in the
+# production build and only its public assets are packaged.
+if (root / 'ai-lab' / 'index.html').is_file():
+    shutil.copytree(root / 'ai-lab', dist / 'ai-lab',
+                    ignore=shutil.ignore_patterns('*.new', '.*', '__pycache__'))

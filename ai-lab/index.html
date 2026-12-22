@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="七位实验室">
+<meta name="description" content="江苏七位数单注实验，开奖前封存，逐期查看模型预测与历史回测。">
+<title>七位数 AI 实验室</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><img src="logo.svg" width="37" height="37" alt=""><h1>七位数 AI 实验室</h1></div>
+  <nav aria-label="切换视图">
+    <a href="#live" aria-current="page">本期盲测</a><a href="#history">历史回测</a><a href="#method">实验方法</a>
+  </nav>
+  <button class="sync" id="sync" aria-label="同步实验记录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M19.7 10a8 8 0 0 0-14.4-2M4.3 14a8 8 0 0 0 14.4 2"/></svg><span>同步</span></button>
+</div></header>
+<main class="wrap">
+  <div id="notice" role="status" hidden></div>
+  <div id="view"><p class="box">正在读取实验记录…</p></div>
+  <noscript>请开启 JavaScript 查看实验结果。</noscript>
+</main>
+<footer class="wrap">
+  <p>按位置和数字同时相同计分。实验结果仅供研究，不能保证中奖。</p>
+  <div><span id="version"></span><a href="https://github.com/jxsuenhuen/jiangsu-7-cai-predictor/commits/main/ai-lab/ledger.json" rel="noopener" target="_blank">核查封存历史 ↗</a></div>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+</body></html>
