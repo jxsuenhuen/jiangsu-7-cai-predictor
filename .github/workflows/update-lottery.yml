@@ -49,5 +49,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # The upload can finish before the Pages artifact is visible to the deploy API.
+      - name: Allow the Pages artifact to become visible
+        run: sleep 8
       - id: deployment
         uses: actions/deploy-pages@v4
