@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T00:53:27.988735+00:00",
+  "updated_at": "2026-12-25T07:36:45.535788+00:00",
   "records": [
     {
       "issue": "26191",
@@ -296,27 +296,68 @@
       "based_on_date": "2026-12-24",
       "model": "final-blended-frequency-v1",
       "window": 60,
-      "status": "sealed",
+      "status": "registered",
       "tickets": [
         {
           "number": "3212474",
-          "ranking_score": -12.7760771
+          "ranking_score": -12.7760771,
+          "hits": 0
         },
         {
           "number": "3312494",
-          "ranking_score": -12.94642863
+          "ranking_score": -12.94642863,
+          "hits": 0
         },
         {
           "number": "3312474",
-          "ranking_score": -12.77926819
+          "ranking_score": -12.77926819,
+          "hits": 0
         },
         {
           "number": "3212494",
-          "ranking_score": -12.94323754
+          "ranking_score": -12.94323754,
+          "hits": 0
         },
         {
           "number": "3812474",
-          "ranking_score": -12.94764884
+          "ranking_score": -12.94764884,
+          "hits": 0
+        }
+      ],
+      "actual_digits": "9744622",
+      "checked_at": "2026-12-25T07:36:42.032097+00:00",
+      "actual_date": "2026-12-25",
+      "source": "official",
+      "best_hits": 0
+    },
+    {
+      "issue": "26199",
+      "sealed_at": "2026-12-25T07:36:42.236208+00:00",
+      "based_on_issue": "26198",
+      "based_on_date": "2026-12-25",
+      "model": "final-blended-frequency-v1",
+      "window": 60,
+      "status": "sealed",
+      "tickets": [
+        {
+          "number": "3312474",
+          "ranking_score": -12.98862972
+        },
+        {
+          "number": "3212424",
+          "ranking_score": -13.15819644
+        },
+        {
+          "number": "3212474",
+          "ranking_score": -13.01487008
+        },
+        {
+          "number": "3312424",
+          "ranking_score": -13.13195608
+        },
+        {
+          "number": "3812474",
+          "ranking_score": -13.16939106
         }
       ],
       "actual_digits": null,
