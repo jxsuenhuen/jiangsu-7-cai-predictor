@@ -1,0 +1,84 @@
+{
+  "model": "JS7-P3-C1",
+  "historical_only": true,
+  "sections": {
+    "all": {
+      "start": "08038",
+      "end": "26196",
+      "n": 3793,
+      "wins": 219,
+      "within_pool_expected_wins": 208.90625,
+      "within_pool_rate": 0.05507679,
+      "difference_pp": 0.266115
+    },
+    "earlier": {
+      "start": "08038",
+      "end": "22099",
+      "n": 2893,
+      "wins": 160,
+      "within_pool_expected_wins": 158.328125,
+      "within_pool_rate": 0.05472801,
+      "difference_pp": 0.05779
+    },
+    "common1000": {
+      "start": "21201",
+      "end": "26196",
+      "n": 1000,
+      "wins": 64,
+      "within_pool_expected_wins": 55.828125,
+      "within_pool_rate": 0.05582812,
+      "difference_pp": 0.817187,
+      "archive_first_wins": 66,
+      "production_formula_wins": 66,
+      "mismatch_issues": []
+    },
+    "recent900": {
+      "start": "22100",
+      "end": "26196",
+      "n": 900,
+      "wins": 59,
+      "within_pool_expected_wins": 50.578125,
+      "within_pool_rate": 0.05619792,
+      "difference_pp": 0.935764,
+      "archive_first_wins": 59,
+      "production_formula_wins": 59,
+      "mismatch_issues": []
+    },
+    "block1": {
+      "start": "22100",
+      "end": "23198",
+      "n": 300,
+      "wins": 18,
+      "within_pool_expected_wins": 16.796875,
+      "within_pool_rate": 0.05598958,
+      "difference_pp": 0.401042,
+      "archive_first_wins": 25,
+      "production_formula_wins": 25,
+      "mismatch_issues": []
+    },
+    "block2": {
+      "start": "23199",
+      "end": "25097",
+      "n": 300,
+      "wins": 27,
+      "within_pool_expected_wins": 17.03125,
+      "within_pool_rate": 0.05677083,
+      "difference_pp": 3.322917,
+      "archive_first_wins": 15,
+      "production_formula_wins": 15,
+      "mismatch_issues": []
+    },
+    "block3": {
+      "start": "25098",
+      "end": "26196",
+      "n": 300,
+      "wins": 14,
+      "within_pool_expected_wins": 16.75,
+      "within_pool_rate": 0.05583333,
+      "difference_pp": -0.916667,
+      "archive_first_wins": 19,
+      "production_formula_wins": 19,
+      "mismatch_issues": []
+    }
+  }
+}
