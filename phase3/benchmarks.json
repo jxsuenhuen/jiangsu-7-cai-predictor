@@ -1,0 +1,81 @@
+{
+  "kind": "design_only",
+  "null_rate": 0.054487,
+  "checkpoints": [
+    {
+      "n": 30,
+      "expected_wins": 1.63461,
+      "null_central_95": [
+        0,
+        4
+      ],
+      "role": "process"
+    },
+    {
+      "n": 100,
+      "expected_wins": 5.4487,
+      "null_central_95": [
+        2,
+        10
+      ],
+      "role": "descriptive"
+    },
+    {
+      "n": 300,
+      "expected_wins": 16.3461,
+      "null_central_95": [
+        9,
+        24
+      ],
+      "role": "descriptive"
+    },
+    {
+      "n": 1000,
+      "expected_wins": 54.487,
+      "null_central_95": [
+        41,
+        69
+      ],
+      "role": "primary"
+    }
+  ],
+  "minimum_wins_at_primary": 68,
+  "boundary": [
+    {
+      "n": 1000,
+      "wins": 67,
+      "p_greater": "0.0504517462464",
+      "alpha": 0.05,
+      "crosses_threshold": false
+    },
+    {
+      "n": 1000,
+      "wins": 68,
+      "p_greater": "0.0382840216129",
+      "alpha": 0.05,
+      "crosses_threshold": true
+    }
+  ],
+  "hypothetical_scenarios": [
+    {
+      "assumed_rate": 0.054487,
+      "probability_reach_cutoff": 0.038284022
+    },
+    {
+      "assumed_rate": 0.06,
+      "probability_reach_cutoff": 0.1588292
+    },
+    {
+      "assumed_rate": 0.065,
+      "probability_reach_cutoff": 0.367945276
+    },
+    {
+      "assumed_rate": 0.07,
+      "probability_reach_cutoff": 0.615490003
+    },
+    {
+      "assumed_rate": 0.075,
+      "probability_reach_cutoff": 0.815266682
+    }
+  ]
+}

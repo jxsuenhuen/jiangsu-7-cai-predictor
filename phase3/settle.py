@@ -1,5 +1,6 @@
 """Verify one earlier seal using the first commit and two pinned main snapshots."""
 import argparse
+from hashlib import sha256
 from datetime import date, datetime
 import json
 from pathlib import Path
@@ -7,6 +8,12 @@ import re
 
 from .model import grade, TIERS, digits
 from .shadow import CN, HERE, propose, read, snapshot, timestamp, window_hash
+
+
+def seal_digest(record):
+    """Bind all four tickets, including losing controls, to the reviewed record."""
+    payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    return sha256(payload.encode()).hexdigest()
 
 
 def verify(record, original, current, current_sha, first_sha, first_time, now):
@@ -41,6 +48,7 @@ def verify(record, original, current, current_sha, first_sha, first_time, now):
     actual = draws[index][1]
     grades = {k: TIERS[grade(s, actual)] for k, s in record['tickets'].items()}
     return dict(issue=issue, version=record['version'], first_commit=first_sha,
+                seal_sha256=seal_digest(record),
                 published_at=published.isoformat(), source_commit=current_sha,
                 draw_date=dates[issue], actual=actual, prizes=grades)
 

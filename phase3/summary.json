@@ -1,0 +1,18 @@
+{
+  "model": "JS7-P3-C1",
+  "main_sha": "277dd3426a4242c0ca36b8f9bd99988b49a2986c",
+  "latest_verified": "26198",
+  "after_issue": "26199",
+  "theoretical_rate": 0.054487,
+  "official_draws_in_scope": 0,
+  "valid": 0,
+  "pending": [],
+  "missing_seals": [],
+  "awaiting_verification": [],
+  "excluded": {},
+  "status": "暂无结果",
+  "cumulative": null,
+  "blocks_100": [],
+  "next_checkpoint": 30,
+  "primary": null
+}
