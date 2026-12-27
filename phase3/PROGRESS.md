@@ -1,8 +1,10 @@
 # 江苏七位数 · 单注研究进度
 
-**2026 年 12 月 27 日**　已完成前瞻盲测的封存、核奖与累计统计联调。真实有效盲测 **0 期**，不能计算中奖率。第 26199 期已由两套旧版封存，按计划不纳入 C1。下一步等待该期官方开奖结果和两套旧版一致的下一期号。
+**2026 年 12 月 27 日**　已按预定规则封存 C1 首期盲测第 26200 期。C1、正式版首注、原 AI 主注和随机对照各一注，等待同一期开奖。累计有效盲测仍为 **0 期**，暂无中奖率。
 
-[查看累计记录](summary.json) · [查看验证门槛](benchmarks.json) · [核验所用的主分支数据](https://github.com/jxsuenhuen/jiangsu-7-cai-predictor/tree/277dd3426a4242c0ca36b8f9bd99988b49a2986c)
+[查看首期封存](seals/26200.json) · [查看累计记录](summary.json) · [查看验证门槛](benchmarks.json)
+
+第 26199 期官方开奖号码为 8253390。该期只作为封存依据，按预定规则不纳入 C1 盲测。封存依据来自 [主分支数据快照](https://github.com/jxsuenhuen/jiangsu-7-cai-predictor/tree/c34d97f889d34761d2436aae9f528bea36b4c722) 和 [江苏体彩网开奖公告](https://api.js-lottery.com/cms/post-148473.html)。
 
 ## 本轮核验
 
