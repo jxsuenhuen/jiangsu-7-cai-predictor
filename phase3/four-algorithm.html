@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f3">
+<title>四算法实验对照</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f3;--card:#fff;--ink:#24312b;--muted:#738078;--line:#e5ebe5;--accent:#547b62;--soft:#edf4ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:750}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.pill{font-size:12px;border-radius:99px;padding:6px 10px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.panel,.ticket,.stats{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 12px #20332808}
+.panel{padding:15px;margin-bottom:13px}.meta{display:flex;justify-content:space-between;gap:10px;align-items:center}.meta strong{font-size:15px}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}.ticket{padding:14px}.ticket-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.ticket-name{font-weight:700}.tag{font-size:11px;color:var(--muted);background:#f2f4f2;padding:4px 8px;border-radius:99px}
+.number{font-size:clamp(27px,8vw,35px);font-weight:800;letter-spacing:.16em;font-variant-numeric:tabular-nums;margin:11px 0 9px;white-space:nowrap}
+.actions{display:flex;justify-content:space-between;align-items:center}.copy{border:1px solid #dce5dd;background:#f7faf7;color:var(--accent);border-radius:9px;padding:7px 12px;font-size:12px}
+.stats{padding:15px;margin-top:13px}.stats h2{font-size:15px;margin:0 0 12px}.statrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.statrow:last-child{border:0}.bar{height:7px;background:#e8eee9;border-radius:20px;overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;background:var(--accent);width:0}
+.note{font-size:11px;color:var(--muted);margin:14px 2px}.error{color:#a44b42;font-size:13px}.loading{color:var(--muted);padding:20px 0;text-align:center}
+@media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>四算法实验对照</h1><div class="sub">江苏体彩 7 位数 · 每期每种算法各一注</div></div><span class="pill">独立研究</span></header>
+<section class="panel">
+ <div class="meta"><strong id="issue">读取实验记录…</strong><span class="pill" id="state">连接中</span></div>
+ <div class="muted" id="based">正在读取研究分支的封存记录</div>
+</section>
+<section class="grid" id="tickets"><div class="loading">正在加载四种算法的封存号码…</div></section>
+<section class="stats">
+ <h2>前瞻盲测累计表现</h2>
+ <div id="stats"><div class="loading">正在读取统计…</div></div>
+ <div class="bar"><i id="progress"></i></div>
+ <div class="muted" id="progress-label" style="margin-top:7px">距离首个1000期主要评估节点</div>
+</section>
+<div class="note">只读展示研究分支已封存记录。号码必须以开奖前封存文件为准；本页不生成投注号码、不代购，也不构成中奖保证。</div>
+</main>
+<script>
+(() => {
+ const base='https://raw.githubusercontent.com/jxsuenhuen/jiangsu-7-cai-predictor/research/js7-phase3/phase3/';
+ const $=id=>document.getElementById(id);
+ const methods=[
+  {key:'reference',name:'正式版首注',tag:'现有正式算法'},
+  {key:'main',name:'原 AI 主注',tag:'原有 AI 对照'},
+  {key:'C1',name:'C1 新模型',tag:'独立实验组'},
+  {key:'pool_first',name:'同池随机对照',tag:'随机基准'}
+ ];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function get(path){const r=await fetch(base+path,{cache:'no-store'});if(!r.ok)throw new Error(path+'（HTTP '+r.status+'）');return r.json()}
+ function rate(v){return typeof v==='number'?(v*100).toFixed(2)+'%':'—'}
+ async function start(){
+  const summary=await get('summary.json');
+  const pending=Array.isArray(summary.pending)?summary.pending:[];
+  const issue=pending.length?pending[0]:summary.latest_verified;
+  if(!issue)throw new Error('累计记录中没有可显示的期号');
+  let seal=null,outcome=null;
+  try{seal=await get('seals/'+issue+'.json')}catch(e){}
+  try{outcome=await get('outcomes/'+issue+'.json')}catch(e){}
+  if(!seal && !outcome)throw new Error('找不到第 '+issue+' 期的封存或核验文件');
+  const data=seal||outcome;
+  $('issue').textContent='第 '+issue+' 期';
+  $('state').textContent=outcome?'已核验':(pending.includes(issue)?'等待开奖':'已封存');
+  $('based').textContent=(data.prepared_at?'封存时间：'+data.prepared_at:'')+(data.based_on?' · 基于第 '+data.based_on+' 期数据':'');
+  const tickets=data.tickets||{};
+  $('tickets').innerHTML=methods.map(m=>{
+   const number=tickets[m.key];
+   const prize=outcome?.prizes?.[m.key]||'待开奖';
+   return '<article class="ticket"><div class="ticket-top"><span class="ticket-name">'+m.name+'</span><span class="tag">'+m.tag+'</span></div><div class="number">'+(number?esc(number):'尚无记录')+'</div><div class="actions"><span class="muted">'+esc(prize)+'</span>'+(number?'<button class="copy" data-number="'+esc(number)+'">复制号码</button>':'')+'</div></article>';
+  }).join('');
+  $('tickets').querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.number);b.textContent='已复制';setTimeout(()=>b.textContent='复制号码',1400)}catch(e){b.textContent='复制失败'}}));
+  const valid=Number(summary.valid||0),target=1000;
+  const names=[['C1','C1 新模型'],['reference','正式版首注'],['main','原 AI 主注'],['pool_first','同池随机']];
+  const methodsData=summary.cumulative?.methods||{};
+  $('stats').innerHTML='<div class="statrow"><span>有效盲测期数</span><strong>'+valid+' 期</strong></div>'+names.map(([key,name])=>{
+   const x=methodsData[key];return '<div class="statrow"><span>'+name+'</span><strong>'+(x?x.wins+'/'+x.n+' · '+rate(x.rate):'待累计')+'</strong></div>';
+  }).join('');
+  $('progress').style.width=Math.min(100,valid/target*100)+'%';
+  $('progress-label').textContent='距离1000期预定主要评估节点：'+Math.max(0,target-valid)+'期';
+ }
+ start().catch(e=>{$('issue').textContent='暂时无法读取实验记录';$('state').textContent='读取失败';$('based').textContent=e.message;$('tickets').innerHTML='<div class="panel error">请检查网络后刷新。页面不会自行生成或猜测号码。</div>';$('stats').innerHTML='—'});
+})();
+</script>
+</body>
+</html>
