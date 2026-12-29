@@ -1,0 +1,11 @@
+{
+  "issue": "26200",
+  "version": "JS7-P3-C1",
+  "first_commit": "632ec07a2736d21866d646179b3ab0dd76bf8445",
+  "seal_sha256": "2e02c96b969fd1c4ecbc32f8b62c0fe943d1b88b9bd79d453c44da494e2fbb46",
+  "published_at": "2026-12-27T17:35:32+08:00",
+  "source_commit": "c33a7b54fac031930374fb084e994910852f4698",
+  "draw_date": "2026-12-29",
+  "actual": "7110574",
+  "prizes": {"C1":"未中奖","pool_first":"五等奖","main":"未中奖","reference":"五等奖"}
+}

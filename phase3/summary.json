@@ -1,20 +1,147 @@
 {
   "model": "JS7-P3-C1",
-  "main_sha": "c34d97f889d34761d2436aae9f528bea36b4c722",
-  "latest_verified": "26199",
+  "main_sha": "c33a7b54fac031930374fb084e994910852f4698",
+  "latest_verified": "26200",
   "after_issue": "26199",
   "theoretical_rate": 0.054487,
-  "official_draws_in_scope": 0,
-  "valid": 0,
+  "official_draws_in_scope": 1,
+  "valid": 1,
   "pending": [
-    "26200"
+    "26201"
   ],
   "missing_seals": [],
   "awaiting_verification": [],
   "excluded": {},
-  "status": "暂无结果",
-  "cumulative": null,
-  "blocks_100": [],
+  "status": "已有核验结果",
+  "cumulative": {
+    "first": "26200",
+    "last": "26200",
+    "methods": {
+      "C1": {
+        "wins": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.79345069
+        ],
+        "tiers": {
+          "未中奖": 1,
+          "五等奖": 0,
+          "四等奖": 0,
+          "三等奖": 0,
+          "二等奖": 0,
+          "一等奖": 0,
+          "特等奖": 0
+        },
+        "distinct": 1,
+        "n": 1,
+        "repeats_by_draw_lag": {},
+        "vs_theory_pp": -5.4487
+      },
+      "reference": {
+        "wins": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931,
+          1.0
+        ],
+        "tiers": {
+          "未中奖": 0,
+          "五等奖": 1,
+          "四等奖": 0,
+          "三等奖": 0,
+          "二等奖": 0,
+          "一等奖": 0,
+          "特等奖": 0
+        },
+        "distinct": 1,
+        "n": 1,
+        "repeats_by_draw_lag": {},
+        "vs_theory_pp": 94.5513
+      },
+      "main": {
+        "wins": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.79345069
+        ],
+        "tiers": {
+          "未中奖": 1,
+          "五等奖": 0,
+          "四等奖": 0,
+          "三等奖": 0,
+          "二等奖": 0,
+          "一等奖": 0,
+          "特等奖": 0
+        },
+        "distinct": 1,
+        "n": 1,
+        "repeats_by_draw_lag": {},
+        "vs_theory_pp": -5.4487
+      },
+      "pool_first": {
+        "wins": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931,
+          1.0
+        ],
+        "tiers": {
+          "未中奖": 0,
+          "五等奖": 1,
+          "四等奖": 0,
+          "三等奖": 0,
+          "二等奖": 0,
+          "一等奖": 0,
+          "特等奖": 0
+        },
+        "distinct": 1,
+        "n": 1,
+        "repeats_by_draw_lag": {},
+        "vs_theory_pp": 94.5513
+      }
+    },
+    "paired": {
+      "reference": {
+        "n": 1,
+        "only_C1": 0,
+        "only_other": 1,
+        "both": 0,
+        "neither": 0,
+        "difference_pp": -100.0
+      },
+      "main": {
+        "n": 1,
+        "only_C1": 0,
+        "only_other": 0,
+        "both": 0,
+        "neither": 1,
+        "difference_pp": 0.0
+      },
+      "pool_first": {
+        "n": 1,
+        "only_C1": 0,
+        "only_other": 1,
+        "both": 0,
+        "neither": 0,
+        "difference_pp": -100.0
+      }
+    }
+  },
+  "blocks_100": [
+    {
+      "first": "26200",
+      "last": "26200",
+      "n": 1,
+      "wins": {
+        "C1": 0,
+        "reference": 1,
+        "main": 0,
+        "pool_first": 1
+      }
+    }
+  ],
   "next_checkpoint": 30,
   "primary": null
 }

@@ -1,0 +1,11 @@
+{
+  "version": "JS7-P3-C1",
+  "issue": "26201",
+  "based_on": "26200",
+  "based_on_date": "2026-12-29",
+  "main_sha": "c33a7b54fac031930374fb084e994910852f4698",
+  "window_sha256": "0c9f00f74e561f49c4d94d06d85b7b49d7732d5357e50b20826f46ea954886d7",
+  "model_sha256": "a77cd0ff60522bdda2840e49d9a9b269176232dab4625189ad912b727dd27300",
+  "prepared_at": "2026-12-29T21:36:13.308822+08:00",
+  "tickets": {"C1":"1725015","pool_first":"9430439","main":"6149369","reference":"3212474"}
+}
