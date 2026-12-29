@@ -1,0 +1,36 @@
+#js7-sync {padding:0; color:#18263a}
+#js7-sync [hidden] {display:none!important}
+#js7-sync summary {display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; min-height:58px; padding:12px 16px; list-style:none}
+#js7-sync summary::-webkit-details-marker {display:none}
+#js7-sync summary strong {font-size:15px; flex:none}
+#js7-sync summary::after {content:""; width:7px; height:7px; border:solid #67788c; border-width:0 2px 2px 0; transform:rotate(45deg); margin:0 3px 4px 0; flex:none}
+#js7-sync[open] summary::after {transform:rotate(225deg); margin-top:6px}
+#js7-state {margin-left:auto; font-size:12px; background:#eff3f8; color:#45566b; border-radius:12px; padding:5px 9px; text-align:center}
+#js7-sync[data-tone=ok] #js7-state {color:#146346; background:#e6f5ed}
+#js7-sync[data-tone=warn] #js7-state {color:#854300; background:#fff3dc}
+#js7-sync .sync-inner {padding:0 16px 14px; border-top:1px solid #e1e8ef}
+#js7-sync p {color:#55667d; line-height:1.55; font-size:13px; overflow-wrap:anywhere; margin:10px 0}
+#js7-sync p:last-child {margin-bottom:0}
+#js7-sync label {display:grid; gap:5px; color:#44556b; font-weight:500; font-size:13px; margin:10px 0}
+#js7-sync input {width:100%; min-width:0; border:1px solid #cdd7e3; color:#18263a; background:white; padding:11px; border-radius:11px; font-size:16px}
+#js7-sync button {width:100%; min-height:44px; font-weight:650; font-size:14px; color:#fff; background:#1c304a; border-radius:12px; border:0; padding:10px; cursor:pointer}
+#js7-sync .sync-buttons {display:grid; grid-template-columns:1fr 1fr; gap:10px}
+#js7-sync button+button, #js7-sync #js7-backup {background:#edf2f8; color:#283950}
+#js7-sync #js7-merge {background:#146346}
+#js7-sync button:disabled {opacity:.55}
+#js7-sync #js7-message, #js7-sync #js7-owner {color:#203751; font-weight:600}
+#js7-sync #js7-diff-text, #js7-sync[data-tone=warn] #js7-message {color:#884407}
+#js7-sync #js7-message:empty {display:none}
+#js7-sync :focus-visible {outline:3px solid #7199cf; outline-offset:1px}
+.app-shell, .shell {padding-top:calc(22px + env(safe-area-inset-top,0px)); padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+body:has(.shell) {background:linear-gradient(#172235 0,#172235 calc(210px + env(safe-area-inset-top,0px)),#edf1f5 calc(210px + env(safe-area-inset-top,0px)))}
+.shell nav {background:#172235; border-radius:15px; padding:4px}
+#personalStats {font-size:13px; line-height:1.6; color:#375166}
+.shell .hero .pill {flex:none; white-space:nowrap}
+.app-shell .hero {padding-bottom:8px}
+@media(max-width:520px){
+  .app-shell .hero {gap:9px}
+  .app-shell .status-pill {font-size:11px; padding:6px 10px}
+  body:has(.app-shell) {background:linear-gradient(#0f172a 0,#0f172a calc(195px + env(safe-area-inset-top,0px)),#f1f5f9 calc(195px + env(safe-area-inset-top,0px)))}
+}
+@media(max-width:400px){#js7-sync summary {padding-inline:12px} .hero h1 {font-size:25px}}

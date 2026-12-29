@@ -1,7 +1,5 @@
-const STORAGE = 'lottery_predictor_history_v9';
-const PRED_STORAGE = 'lottery_predictor_predictions_v9';
+const personal = window.JS7Sync;
 const BASE_URL = './history.csv?v=10';
-function readLocal(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
 let baseHistory = [];
 let history = [];
 let predictions = [];
@@ -109,32 +107,8 @@ async function loadData() {
     if (!response.ok) throw new Error('history.csv 加载失败');
     baseHistory = parseCSV(await response.text());
 
-    // 读取本机旧数据
-    const saved = readLocal(STORAGE, []);
-    const savedPred = readLocal(PRED_STORAGE, []);
-
-    const localHistory = Array.isArray(saved)
-      ? saved
-          .filter(r => normalizeIssue(r.issue) !== null)
-          .map(r => ({...r, issue: normalizeIssue(r.issue)}))
-      : [];
-
-    // V9：开奖历史以 GitHub 上的 history.csv 为唯一共享数据源
-    const sharedHistory = [];
-    const sharedPredictions = [];
-
-    // 数据合并：GitHub history.csv + 本机临时录入数据
-    // 同一期号重复时，后面的数据覆盖前面的数据。
-    history = mergeHistory(localHistory, baseHistory);
-    renderHistory();
+    refreshPersonal();
     loadSourceStatus();
-
-    predictions = mergePredictions(sharedPredictions, Array.isArray(savedPred) ? savedPred : []);
-
-    cleanupPredictions();
-    updateSummary();
-    renderPredictionHistory();
-    renderMetrics();
     predict(false);
   } catch (err) {
     setStatus('数据加载失败');
@@ -159,25 +133,36 @@ function mergeHistory(...lists) {
     .sort((a,b) => Number(a.issue) - Number(b.issue));
 }
 
-function mergePredictions(...lists) {
-  const map = new Map();
-  lists.flat().forEach(p => {
-    const issue = normalizeIssue(p.issue);
-    if (!issue) return;
-    map.set(issue, {...p, issue});
-  });
-  return [...map.values()].sort((a,b) => Number(a.issue) - Number(b.issue));
-}
-
-function saveHistory() {
+function refreshPersonal() {
+  const localHistory = (personal?.rows('draw') || []).map(r => ({
+    issue:r.issue, date:r.draw_date, digits:r.numbers[0].split('').map(Number),
+    source:'local', date_source:'local'
+  }));
+  // The public history always takes precedence over personal entries.
+  history = mergeHistory(localHistory, baseHistory);
+  predictions = (personal?.rows('home') || []).map(r => ({
+    issue:r.issue, createdAt:r.recorded_at, main:r.numbers[0], settled:false,
+    top10:r.numbers.map(num => ({num}))
+  }));
+  cleanupPredictions();
   renderHistory();
-  try { localStorage.setItem(STORAGE, JSON.stringify(history.filter(r=>r.source==='local'))); } catch {}
   updateSummary();
+  renderPredictionHistory();
+  renderMetrics();
 }
 
-function savePredictions() {
-  try { localStorage.setItem(PRED_STORAGE, JSON.stringify(predictions)); } catch { showMessage('浏览器限制保存，记录仅在当前页面有效。'); }
-}
+let lastOwner = personal?.userId();
+window.addEventListener('js7-records-changed', () => {
+  const previous = JSON.stringify(history);
+  refreshPersonal();
+  if (lastOwner !== personal.userId()) {
+    lastOwner = personal.userId();
+    showMessage('');
+    document.getElementById('predictionStatus').textContent = '';
+    document.querySelectorAll('#numberInputs input,#dateInput,#issueInput').forEach(el=>el.value='');
+  }
+  if (baseHistory.length && previous !== JSON.stringify(history)) predict(false);
+});
 
 function cleanupPredictions() {
   const actual = new Map(history.map(r => [r.issue, r]));
@@ -186,9 +171,9 @@ function cleanupPredictions() {
     if (!a) return p;
     const hits = a.digits.reduce((n, d, i) => n + (d === Number(p.main[i]) ? 1 : 0), 0);
     const exact = a.digits.every((d,i) => d === Number(p.main[i]));
-    return {...p, actual: a.digits.join(''), hits, exact, settled: true, actualDate: a.date};
+    return {...p, actual:a.digits.join(''), hits, exact, settled:true, actualDate:a.date,
+      verified:a.source === 'official', prize:personal.grade(p.main,a.digits.join(''))};
   });
-  savePredictions();
 }
 
 function setStatus(text) { document.getElementById('statusPill').textContent = text; }
@@ -201,7 +186,12 @@ function predict(showFeedback = true) {
   setBusy(btn, true, '计算中…');
   setStatus('正在计算');
   if (showFeedback) document.getElementById('mainMeta').textContent = '正在根据当前历史数据重新计算…';
+  const owner = personal?.userId(), target = nextIssue();
   setTimeout(() => {
+    if (owner !== personal?.userId() || target !== nextIssue()) {
+      setBusy(btn, false, '预测下一期');
+      return;
+    }
     const probs = Array.from({length:7}, (_, p) => blend(history, p));
     const top = scoreNumbers(probs, 10);
     const main = top[0];
@@ -226,40 +216,12 @@ function recordPrediction(pred) {
     return;
   }
 
-  pred.issue = issue;
-
-  const existing = predictions.findIndex(p => p.issue === issue);
-  if (existing >= 0) { showMessage('本期首次预测已保留，避免覆盖回测记录。'); return; }
-  const actual = history.find(r => r.issue === issue);
-
-  const entry = {
-    ...pred,
-    issue,
-    settled: false
-  };
-
-  if (actual) {
-    entry.actual = actual.digits.join('');
-    entry.hits = actual.digits.reduce(
-      (n, d, i) => n + (d === Number(pred.main[i]) ? 1 : 0),
-      0
-    );
-    entry.exact = entry.hits === 7;
-    entry.settled = true;
-    entry.actualDate = actual.date;
-  }
-
-  if (existing >= 0) {
-    predictions[existing] = entry;
-  } else {
-    predictions.push(entry);
-  }
-
-  predictions.sort((a, b) => Number(a.issue) - Number(b.issue));
-
-  savePredictions();
-  renderPredictionHistory();
+  const status = document.getElementById('predictionStatus');
+  const result = personal?.append({kind:'home', issue, recorded_at:pred.createdAt, numbers:pred.top10.map(t=>t.num)});
+  status.textContent = result === 'saved' ? '已在本机记录第 ' + issue + ' 期首注。' :
+    result === 'duplicate' ? '本期已有首注，原记录保持不变。' : '保存失败，请检查个人记录同步。';
 }
+
 function renderProbabilities(probs) {
   document.getElementById('probabilities').innerHTML = probs.map((p,i)=>{
     const best = p.indexOf(Math.max(...p));
@@ -293,7 +255,7 @@ function renderPredictionHistory() {
         <div class="prediction-item settled">
           <div class="prediction-head">
             <strong>${issue}</strong>
-            <span>已结算</span>
+            <span>${p.verified ? '官网已核对' : '未核验 · 预览'} · ${p.prize}</span>
           </div>
 
           <div class="prediction-main">
@@ -301,7 +263,7 @@ function renderPredictionHistory() {
           </div>
 
           <div class="prediction-detail">
-            实际：${p.actual || '--'} · 命中 ${p.hits ?? '--'} 位
+            实际：${p.actual || '--'}
           </div>
 
           <div class="prediction-date">
@@ -339,18 +301,16 @@ function renderPredictionHistory() {
 }
 
 function renderMetrics() {
-  const settled = predictions.filter(p => p.settled && Number.isInteger(p.hits));
-  const avg = settled.length ? settled.reduce((s,p)=>s+p.hits,0)/settled.length : 0;
-  const exact = settled.filter(p=>p.hits===7).length;
-  document.getElementById('metrics').innerHTML = `
-    <div class="metric"><div class="v">${predictions.length}</div><div class="l">已记录预测</div></div>
-    <div class="metric"><div class="v">${settled.length}</div><div class="l">已结算预测</div></div>
-    <div class="metric"><div class="v">${settled.length ? avg.toFixed(2) : '--'}</div><div class="l">平均命中位数</div></div>
-    <div class="metric"><div class="v">${settled.length ? exact : '--'}</div><div class="l">7位全中次数</div></div>`;
-
-  const counts = Array(8).fill(0);
-  settled.forEach(p => counts[p.hits]++);
-  document.getElementById('hitDistribution').innerHTML = counts.map((c,h)=>`<div class="dist-item"><div class="v">${c}</div><div class="l">${h}位命中</div></div>`).join('');
+  const settled = predictions.filter(p=>p.verified);
+  const wins = settled.filter(p=>p.prize!=='未中奖').length;
+  const stats = [
+    [predictions.length, '已记录预测'], [settled.length, '官网已核对'],
+    [wins, '中奖注数'], [settled.length ? (100*wins/settled.length).toFixed(2)+'%' : '--', '单注中奖率']
+  ];
+  document.getElementById('metrics').innerHTML = stats.map(([v,label]) =>
+    '<div class="metric"><div class="v">'+v+'</div><div class="l">'+label+'</div></div>').join('');
+  document.getElementById('hitDistribution').innerHTML = [...new Set(personal?.tiers || [])].map(tier=>
+    '<div class="dist-item"><div class="v">'+settled.filter(p=>p.prize===tier).length+'</div><div class="l">'+tier+'</div></div>').join('');
 }
 
 function getNextDrawDate(dateStr) {
@@ -479,24 +439,13 @@ function addResult() {
   // ================================
   // 加入历史数据
   // ================================
-  history.push({
-    issue: normalizedIssue,
-    date,
-    source: 'local', date_source: 'local', digits: digits.map(Number)
-  });
-
-  // 按期号升序排列
-  history.sort((a, b) => Number(a.issue) - Number(b.issue));
-
-  // 保存历史
-  saveHistory();
-
-  // 自动结算已有预测
-  cleanupPredictions();
-
-  showMessage(
-    `已保存 ${normalizedIssue}：${digits.join('')}。对应预测已自动结算。`
-  );
+  const saved = personal?.append({kind:'draw', issue:normalizedIssue, draw_date:date,
+    recorded_at:new Date().toISOString(), numbers:[digits.join('')]});
+  if (saved !== 'saved') {
+    showMessage(saved === 'duplicate' ? '本期已有记录，不能覆盖。' : '未保存，请核对日期和本机存储。');
+    return;
+  }
+  showMessage('已保存第 ' + normalizedIssue + ' 期手录结果，官网核验后计入统计。');
 
   // 根据最新历史重新预测下一期
   predict(true);
@@ -520,8 +469,8 @@ function exportHistory(){
   downloadText('lottery_history.csv','\uFEFF'+lines.join('\n'),'text/csv;charset=utf-8');
 }
 function exportPredictions(){
-  const lines=['issue,created_at,main,top1,top2,top3,top4,top5,top6,top7,top8,top9,top10,actual,hits,exact,settled'];
-  predictions.forEach(p=>{const top=(p.top10||[]).map(x=>x.num); lines.push([p.issue,p.createdAt,p.main,...top,p.actual||'',p.hits??'',p.exact??'',p.settled].join(','));});
+  const lines=['issue,created_at,main,top1,top2,top3,top4,top5,top6,top7,top8,top9,top10,actual,hits,exact,settled,prize,verified'];
+  predictions.forEach(p=>{const top=Array.from({length:10},(_,i)=>p.top10[i]?.num||""); lines.push([p.issue,p.createdAt,p.main,...top,p.actual||'',p.hits??'',p.exact??'',p.settled,p.prize||'',!!p.verified].join(','));});
   downloadText('lottery_predictions.csv','\uFEFF'+lines.join('\n'),'text/csv;charset=utf-8');
 }
 
@@ -533,7 +482,7 @@ function bindEvents(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  setupInputs(); bindEvents();
+  setupInputs(); bindEvents(); refreshPersonal();
   document.getElementById('searchHistory').addEventListener('input',renderHistory);
   document.getElementById('refreshData').addEventListener('click',loadData);
   if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js', {updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
@@ -545,7 +494,7 @@ function renderHistory(){
  const rows=[...history].reverse().filter(r=>!q||r.issue.includes(q)||r.date.includes(q)||r.digits.join('').includes(q));
  document.getElementById('historyCount').textContent=`共 ${rows.length} 期，显示前 100 期；可搜索全部记录或导出 CSV。`;
  const box=document.getElementById('historyRows'); box.replaceChildren();
- rows.slice(0,100).forEach(r=>{const tr=document.createElement('tr');[r.issue,r.date||'未核验',r.digits.join(''),r.source==='official'?'官网号码':r.source==='local'?'本机录入':'旧版未核验'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});box.append(tr)});
+ rows.slice(0,100).forEach(r=>{const tr=document.createElement('tr');[r.issue,r.date||'未核验',r.digits.join(''),r.source==='official'?'官网号码':r.source==='local'?'个人手录':'旧版未核验'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});box.append(tr)});
 }
 async function loadSourceStatus(){
  try { const r=await fetch('./data-status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const s=await r.json();

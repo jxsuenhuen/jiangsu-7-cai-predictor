@@ -1,1 +1,44 @@
-const C='seven-final-static-3',FILES=['./','./index.html','./styles.css?v=3','./app.js?v=3','./manifest.webmanifest'];self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(x=>x.startsWith('seven-final-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{let u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;if(u.pathname.endsWith('history.csv')||u.pathname.endsWith('data-status.json')){e.respondWith(fetch(e.request,{cache:'no-store'}));return}e.respondWith(fetch(e.request).then(r=>{if(r.ok)caches.open(C).then(c=>c.put(e.request,r.clone()));return r}).catch(()=>caches.match(e.request)))})
+const prefix = 'seven-final-';
+const cacheName = prefix + 'personal-1';
+const assets = [
+  "./",
+  "./index.html",
+  "./styles.css?v=3",
+  "./app.js?v=13",
+  "./manifest.webmanifest",
+  "../history.csv",
+  "../prediction-ledger.json",
+  "../data-status.json",
+  "../js7-auth.js?v=1",
+  "../js7-records.js?v=1",
+  "../js7-sync.js?v=1",
+  "../js7-sync.css?v=1"
+];
+self.addEventListener('install', e => e.waitUntil(
+  caches.open(cacheName).then(c=>c.addAll(assets.map(x=>new Request(new URL(x,location.href),{cache:'reload'})))).then(()=>self.skipWaiting())
+));
+self.addEventListener('activate', e => e.waitUntil((async()=>{
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', e=>{
+  const u = new URL(e.request.url);
+  if(e.request.method!=='GET' || u.origin!==location.origin || e.request.headers.has('authorization')) return;
+  const asset = assets.find(p=>new URL(p,location.href).pathname===u.pathname);
+  if(!asset) return;
+  const key = new URL(asset,location.href).href;
+  e.respondWith((async()=>{
+    const c=await caches.open(cacheName);
+    try {
+      const r=await fetch(e.request,{cache:'no-store'});
+      if(r.ok) {
+        try { await c.put(key,r.clone()); } catch {}
+        return r;
+      }
+      return (await c.match(key)) || r;
+    } catch {
+      return (await c.match(key)) || new Response('离线且未缓存，请联网后重试',{status:503});
+    }
+  })());
+});
