@@ -70,12 +70,30 @@ def write_ledger(obj):
     tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     tmp.replace(LEDGER)
 
+def next_draw_date(date_text):
+    """Return the next Jiangsu 7-number draw date."""
+    date = datetime.strptime(date_text, '%Y-%m-%d').date()
+    # Jiangsu 7-number draws are on Sunday, Tuesday, Thursday and Friday.
+    draw_days = {0, 2, 4, 5}  # Python weekday: Monday=0
+    for offset in range(1, 8):
+        candidate = date.fromordinal(date.toordinal() + offset)
+        if candidate.weekday() in draw_days:
+            return candidate
+    raise RuntimeError('Unable to determine next draw date')
+
+def next_issue(latest):
+    next_date = next_draw_date(latest['date'])
+    issue_year = 2000 + int(str(latest['issue'])[:2])
+    if next_date.year != issue_year:
+        return f"{next_date.year % 100:02d}001"
+    return f"{int(latest['issue'])+1:05d}"
+
 def seal():
     hist=load_history()
     if len(hist)<500: raise SystemExit('Not enough verified history to seal predictions')
     ledger=read_ledger()
     latest=hist[-1]
-    target=f"{int(latest['issue'])+1:05d}"
+    target=next_issue(latest)
     existing={r['issue'] for r in ledger['records']}
     if target not in existing:
         ledger['records'].append({
