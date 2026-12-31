@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T03:38:50.347093+00:00",
+  "updated_at": "2026-12-31T11:38:44.901898+00:00",
   "records": [
     {
       "issue": "26191",
@@ -419,27 +419,68 @@
       "based_on_date": "2026-12-29",
       "model": "final-blended-frequency-v1",
       "window": 60,
+      "status": "registered",
+      "tickets": [
+        {
+          "number": "3212474",
+          "ranking_score": -12.82401899,
+          "hits": 2
+        },
+        {
+          "number": "8252494",
+          "ranking_score": -13.28117316,
+          "hits": 2
+        },
+        {
+          "number": "3212494",
+          "ranking_score": -12.94578953,
+          "hits": 2
+        },
+        {
+          "number": "8212474",
+          "ranking_score": -12.980942,
+          "hits": 2
+        },
+        {
+          "number": "3252474",
+          "ranking_score": -13.00247961,
+          "hits": 2
+        }
+      ],
+      "actual_digits": "2742884",
+      "checked_at": "2026-12-31T11:38:40.528793+00:00",
+      "actual_date": "2026-12-31",
+      "source": "official",
+      "best_hits": 2
+    },
+    {
+      "issue": "26202",
+      "sealed_at": "2026-12-31T11:38:40.609077+00:00",
+      "based_on_issue": "26201",
+      "based_on_date": "2026-12-31",
+      "model": "final-blended-frequency-v1",
+      "window": 60,
       "status": "sealed",
       "tickets": [
         {
           "number": "3212474",
-          "ranking_score": -12.82401899
+          "ranking_score": -12.80012664
         },
         {
-          "number": "8252494",
-          "ranking_score": -13.28117316
+          "number": "8312494",
+          "ranking_score": -13.23373666
         },
         {
           "number": "3212494",
-          "ranking_score": -12.94578953
+          "ranking_score": -12.92172509
+        },
+        {
+          "number": "3312474",
+          "ranking_score": -12.95537162
         },
         {
           "number": "8212474",
-          "ranking_score": -12.980942
-        },
-        {
-          "number": "3252474",
-          "ranking_score": -13.00247961
+          "ranking_score": -12.95689322
         }
       ],
       "actual_digits": null,

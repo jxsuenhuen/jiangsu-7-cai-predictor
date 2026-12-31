@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-31T03:38:50.214717+00:00",
-  "official_count": 4797,
+  "checked_at": "2026-12-31T11:38:40.440259+00:00",
+  "official_count": 4798,
   "official_first": "03060",
-  "official_last": "26200",
+  "official_last": "26201",
   "legacy_count": 346,
   "download_url": "https://api.js-lottery.com/lottery/downSevenData",
   "page_url": "https://api.js-lottery.com/wfzq/seven/data",
