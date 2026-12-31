@@ -22,7 +22,7 @@ h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:750}.sub{color:var(--
 .number{font-size:clamp(27px,8vw,35px);font-weight:800;letter-spacing:.16em;font-variant-numeric:tabular-nums;margin:11px 0 9px;white-space:nowrap}
 .actions{display:flex;justify-content:space-between;align-items:center}.copy{border:1px solid #dce5dd;background:#f7faf7;color:var(--accent);border-radius:9px;padding:7px 12px;font-size:12px}
 .stats{padding:15px;margin-top:13px}.stats h2{font-size:15px;margin:0 0 12px}.statrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.statrow:last-child{border:0}.bar{height:7px;background:#e8eee9;border-radius:20px;overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;background:var(--accent);width:0}
-.note{font-size:11px;color:var(--muted);margin:14px 2px}.error{color:#a44b42;font-size:13px}.loading{color:var(--muted);padding:20px 0;text-align:center}
+.note{font-size:11px;color:var(--muted);margin:14px 2px}.error{color:#a44b42;font-size:13px}.loading{color:var(--muted);padding:20px 0;text-align:center}.official-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.official-cell{background:#f7faf7;border:1px solid var(--line);border-radius:12px;padding:10px}.official-number{font-size:24px;font-weight:800;letter-spacing:.12em;margin-top:2px}.official-grade{margin-top:12px;font-weight:700}.win-mark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:6px;border-radius:50%;background:#d94841;color:#fff;font-size:14px;font-weight:800;vertical-align:-2px}.grade-win{color:#c93632;font-weight:800}.grade-none{color:var(--muted)}
 @media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -33,6 +33,11 @@ h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:750}.sub{color:var(--
 <section class="panel">
  <div class="meta"><strong id="issue">读取实验记录…</strong><span class="pill" id="state">连接中</span></div>
  <div class="muted" id="based">正在读取研究分支的封存记录</div>
+</section>
+<section class="panel official-panel" aria-live="polite">
+ <div class="meta"><strong>主分支开奖状态</strong><span class="pill" id="official-state">读取中</span></div>
+ <div class="official-grid"><div class="official-cell"><div class="muted">官网期号</div><strong id="official-issue">—</strong></div><div class="official-cell"><div class="muted">开奖日期</div><strong id="official-date">—</strong></div><div class="official-cell"><div class="muted">开奖号码</div><strong class="official-number" id="official-number">—</strong></div></div>
+ <div class="official-grade" id="official-grade">正在读取主分支开奖记录…</div>
 </section>
 <section class="grid" id="tickets"><div class="loading">正在加载四种算法的封存号码…</div></section>
 <section class="stats">
@@ -46,6 +51,7 @@ h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:750}.sub{color:var(--
 <script>
 (() => {
  const base='https://raw.githubusercontent.com/jxsuenhuen/jiangsu-7-cai-predictor/research/js7-phase3/phase3/';
+ const mainBase='https://raw.githubusercontent.com/jxsuenhuen/jiangsu-7-cai-predictor/main/';
  const $=id=>document.getElementById(id);
  const methods=[
   {key:'reference',name:'正式版首注',tag:'现有正式算法'},
@@ -55,6 +61,11 @@ h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:750}.sub{color:var(--
  ];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function get(path){const r=await fetch(base+path,{cache:'no-store'});if(!r.ok)throw new Error(path+'（HTTP '+r.status+'）');return r.json()}
+ async function getText(path){const r=await fetch(mainBase+path,{cache:'no-store'});if(!r.ok)throw new Error(path+'（HTTP '+r.status+'）');return r.text()}
+ function longest(a,b){let best=0,run=0;for(let i=0;i<Math.min(a.length,b.length);i++){if(a[i]===b[i]){run++;best=Math.max(best,run)}else run=0}return best}
+ function grade(run){return run>=7?'特等奖':run===6?'一等奖':run===5?'二等奖':run===4?'三等奖':run===3?'四等奖':run===2?'五等奖':'未中奖'}
+ function prizeHtml(value){return value&&value!=='未中奖'?'<span class="win-mark">中</span><span class="grade-win">'+esc(value)+'</span>':'<span class="grade-none">未中奖</span>'}
+ function parseHistory(text){return text.trim().split(/\r?\n/).slice(1).map(line=>{const p=line.split(',');return p.length>=9?{issue:p[0],date:p[1],digits:p.slice(2,9).join('')}:null}).filter(Boolean)}
  function rate(v){return typeof v==='number'?(v*100).toFixed(2)+'%':'—'}
  async function start(){
   const summary=await get('summary.json');
@@ -70,10 +81,23 @@ h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:750}.sub{color:var(--
   $('state').textContent=outcome?'已核验':(pending.includes(issue)?'等待开奖':'已封存');
   $('based').textContent=(data.prepared_at?'封存时间：'+data.prepared_at:'')+(data.based_on?' · 基于第 '+data.based_on+' 期数据':'');
   const tickets=data.tickets||{};
+  let officialRows=[];
+  try{officialRows=parseHistory(await getText('history.csv'));}catch(e){}
+  const latestOfficial=officialRows[officialRows.length-1];
+  const researchOfficial=officialRows.find(x=>x.issue===String(issue));
+  if(latestOfficial){
+   $('official-state').textContent='官网已开奖';
+   $('official-issue').textContent='第 '+latestOfficial.issue+' 期';
+   $('official-date').textContent=latestOfficial.date;
+   $('official-number').textContent=latestOfficial.digits;
+   const grades=methods.map(m=>grade(longest(String(tickets[m.key]||''),latestOfficial.digits)));
+   const best=grades.find(x=>x==='特等奖')||grades.find(x=>x==='一等奖')||grades.find(x=>x==='二等奖')||grades.find(x=>x==='三等奖')||grades.find(x=>x==='四等奖')||grades.find(x=>x==='五等奖');
+   $('official-grade').innerHTML=latestOfficial.issue===String(issue)?(best?'本期四算法最高奖级：'+prizeHtml(best):'本期四算法均未达到五等奖'):'最新官网已到第 '+latestOfficial.issue+' 期；当前研究封存为第 '+issue+' 期';
+  }else{$('official-state').textContent='未读取到';$('official-grade').textContent='暂时无法读取主分支开奖记录';}
   $('tickets').innerHTML=methods.map(m=>{
    const number=tickets[m.key];
-   const prize=outcome?.prizes?.[m.key]||'待开奖';
-   return '<article class="ticket"><div class="ticket-top"><span class="ticket-name">'+m.name+'</span><span class="tag">'+m.tag+'</span></div><div class="number">'+(number?esc(number):'尚无记录')+'</div><div class="actions"><span class="muted">'+esc(prize)+'</span>'+(number?'<button class="copy" data-number="'+esc(number)+'">复制号码</button>':'')+'</div></article>';
+   const prize=outcome?.prizes?.[m.key]||(researchOfficial?grade(longest(String(number||''),researchOfficial.digits)):'待开奖');
+   return '<article class="ticket"><div class="ticket-top"><span class="ticket-name">'+m.name+'</span><span class="tag">'+m.tag+'</span></div><div class="number">'+(number?esc(number):'尚无记录')+'</div><div class="actions"><span class="muted">'+(prize==='待开奖'?esc(prize):prizeHtml(prize))+'</span>'+(number?'<button class="copy" data-number="'+esc(number)+'">复制号码</button>':'')+'</div></article>';
   }).join('');
   $('tickets').querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.number);b.textContent='已复制';setTimeout(()=>b.textContent='复制号码',1400)}catch(e){b.textContent='复制失败'}}));
   const valid=Number(summary.valid||0),target=1000;
