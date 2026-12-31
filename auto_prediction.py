@@ -74,7 +74,7 @@ def next_draw_date(date_text):
     """Return the next Jiangsu 7-number draw date."""
     date = datetime.strptime(date_text, '%Y-%m-%d').date()
     # Jiangsu 7-number draws are on Sunday, Tuesday, Thursday and Friday.
-    draw_days = {0, 2, 4, 5}  # Python weekday: Monday=0
+    draw_days = {1, 3, 4, 6}  # Python weekday: Monday=0
     for offset in range(1, 8):
         candidate = date.fromordinal(date.toordinal() + offset)
         if candidate.weekday() in draw_days:
