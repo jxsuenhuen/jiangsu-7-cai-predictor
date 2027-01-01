@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:21:52.880185+00:00",
+  "updated_at": "2027-01-01T07:24:32.227395+00:00",
   "records": [
     {
       "issue": "26191",
@@ -493,27 +493,68 @@
       "based_on_date": "2026-12-31",
       "model": "final-blended-frequency-v1",
       "window": 60,
+      "status": "registered",
+      "tickets": [
+        {
+          "number": "3212474",
+          "ranking_score": -12.80012664,
+          "hits": 0
+        },
+        {
+          "number": "8312494",
+          "ranking_score": -13.23373666,
+          "hits": 0
+        },
+        {
+          "number": "3212494",
+          "ranking_score": -12.92172509,
+          "hits": 0
+        },
+        {
+          "number": "3312474",
+          "ranking_score": -12.95537162,
+          "hits": 0
+        },
+        {
+          "number": "8212474",
+          "ranking_score": -12.95689322,
+          "hits": 0
+        }
+      ],
+      "actual_digits": "6459338",
+      "checked_at": "2027-01-01T07:24:27.851780+00:00",
+      "actual_date": "2027-01-01",
+      "source": "official",
+      "best_hits": 0
+    },
+    {
+      "issue": "27002",
+      "sealed_at": "2027-01-01T07:24:27.943203+00:00",
+      "based_on_issue": "27001",
+      "based_on_date": "2027-01-01",
+      "model": "final-blended-frequency-v1",
+      "window": 60,
       "status": "sealed",
       "tickets": [
         {
           "number": "3212474",
-          "ranking_score": -12.80012664
+          "ranking_score": -12.99719167
         },
         {
-          "number": "8312494",
-          "ranking_score": -13.23373666
+          "number": "8252394",
+          "ranking_score": -13.43837577
         },
         {
-          "number": "3212494",
-          "ranking_score": -12.92172509
+          "number": "3252494",
+          "ranking_score": -13.14377564
         },
         {
-          "number": "3312474",
-          "ranking_score": -12.95537162
+          "number": "8252474",
+          "ranking_score": -13.16402902
         },
         {
-          "number": "8212474",
-          "ranking_score": -12.95689322
+          "number": "3252374",
+          "ranking_score": -13.18872432
         }
       ],
       "actual_digits": null,
